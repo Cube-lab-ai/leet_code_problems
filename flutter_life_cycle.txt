@@ -1,0 +1,56 @@
+class MyWidget extends StatefulWidget {
+  @override
+  State<MyWidget> createState() => _MyWidgetState(); // 👈 Creates the State
+}
+
+class _MyWidgetState extends State<MyWidget> {
+  int counter = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text('Count: $counter');
+  }
+}
+
+
+
+MyWidget is just a configuration class.
+
+_MyWidgetState is where:
+
+You hold values (counter)
+
+Handle logic (setState())
+
+Respond to lifecycle events (initState(), etc.)
+
+Flutter attaches this State to the widget so it can manage updates.
+
+
+summary 
+_MyWidgetState does get attached to the widget tree — this is what we mean by "mounting" the state.
+
+
+What Flutter does:
+You call MyWidget() somewhere in your widget tree.
+
+Flutter sees that it's a StatefulWidget, so it calls:
+
+
+createState() => _MyWidgetState();
+Flutter creates an instance of _MyWidgetState.
+
+It then attaches _MyWidgetState to the widget tree.
+
+This is what we mean by "the state is mounted".
+
+Now, _MyWidgetState.mounted becomes true.
+
+Then it calls:
+
+initState() → your state is now part of the tree.
+
+build() → your widget’s UI is drawn.
+
+
+when thhe state is mounted buildcontext is valid

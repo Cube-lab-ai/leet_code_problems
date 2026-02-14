@@ -1,0 +1,66 @@
+# Example
+nums = [15, 11, 7, 2]
+target = 9
+print(two_sum(nums, target))  # Output: [2, 3]
+
+Input
+nums = [15, 11, 7, 2]
+target = 9
+
+
+We want two numbers that add up to 9.
+
+Step 1: Start with an empty notebook
+
+Think: “I haven’t seen anything yet.”
+
+notebook = {}
+
+Step 2: Look at first number → 15
+
+What do I need to reach 9?
+needed = 9 - 15 = -6
+
+Check notebook: do I already have -6? ❌ No
+
+Store 15 in notebook
+
+notebook = {15: index 0}
+
+Step 3: Look at next number → 11
+
+Needed = 9 - 11 = -2
+
+Check notebook: do I have -2? ❌ No
+
+Store 11 in notebook
+
+notebook = {15: 0, 11: 1}
+
+Step 4: Look at next number → 7
+
+Needed = 9 - 7 = 2
+
+Check notebook: do I have 2? ❌ No
+
+Store 7 in notebook
+
+notebook = {15: 0, 11: 1, 7: 2}
+
+Step 5: Look at next number → 2
+
+Needed = 9 - 2 = 7
+
+Check notebook: do I have 7? ✅ Yes! (index 2)
+
+We found the pair: indices [2, 3] → values [7, 2] ✅
+
+
+def two_sum(nums, target):
+    notebook = {}  # Step 1: empty notebook
+
+    for index, num in enumerate(nums):  # Step 2: go through each number
+        needed = target - num           # Step 2: what do we need to reach target?
+        if needed in notebook:          # Step 3: check notebook
+            return [notebook[needed], index]  # Step 5: found the pair
+        notebook[num] = index           # Step 4: store in notebook
